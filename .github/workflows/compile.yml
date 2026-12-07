@@ -12,6 +12,7 @@ permissions:
   contents: read
 
 jobs:
+  # Paper 版（一般版，對 26.3 編譯）：Java 25
   compile:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -20,7 +21,7 @@ jobs:
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
           cache: maven
       - name: mvn compile
         run: mvn -B -ntp -DskipTests compile
