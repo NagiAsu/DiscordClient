@@ -5,25 +5,38 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>xyz.nagiasu.discordclient</groupId>
     <artifactId>discordclient</artifactId>
-    <version>261026.1</version>
+    <version>261207.1</version>
     <name>DiscordClient</name>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <!-- 一般版：對 26.3 編譯、Java 25（大廳、主服、設施服、資源服）。副本服（1.19.4）用 -Pfor1.19.4 建，見下方 profiles -->
+        <paper.api.version>26.3.build.273-stable</paper.api.version>
+        <maven.compiler.release>25</maven.compiler.release>
+        <build.suffix></build.suffix>
         <github.global.server>github</github.global.server>
     </properties>
+    <profiles>
+        <profile>
+            <!-- 副本服版：mvn -Pfor1.19.4 clean package → target/discordclient-<版號>-for1.19.4.jar（paper-api 1.19.4、Java 17） -->
+            <id>for1.19.4</id>
+            <properties>
+                <paper.api.version>1.19.4-R0.1-SNAPSHOT</paper.api.version>
+                <maven.compiler.release>17</maven.compiler.release>
+                <build.suffix>-for1.19.4</build.suffix>
+            </properties>
+        </profile>
+    </profiles>
     <repositories>
         <repository>
-            <id>spigot-repo</id>
-            <url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
     </repositories>
     <dependencies>
         <dependency>
-            <groupId>org.spigotmc</groupId>
-            <artifactId>spigot-api</artifactId>
-            <version>1.16.4-R0.1-SNAPSHOT</version>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>${paper.api.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -61,6 +74,7 @@
         </dependency>
     </dependencies>
     <build>
+        <finalName>${project.artifactId}-${project.version}${build.suffix}</finalName>
         <resources>
             <resource>
                 <directory>src/main/resources</directory>

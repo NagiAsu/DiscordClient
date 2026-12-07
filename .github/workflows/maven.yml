@@ -15,21 +15,15 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up JDK 21
-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
-        with:
-          java-version: "21"
-          distribution: temurin
-          cache: maven
-      - name: Build with Maven
-        run: mvn -B -ntp package -f pom.xml
-      # Velocity 版（proxy 用）要 JDK 25
+      # Paper 版（一般版，對 26.3 編譯）與 Velocity 版都要 JDK 25
       - name: Set up JDK 25
         uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
           java-version: "25"
           distribution: temurin
           cache: maven
+      - name: Build with Maven
+        run: mvn -B -ntp package -f pom.xml
       - name: Build Velocity version
         run: mvn -B -ntp package -f velocity/pom.xml
       - name: Create release
